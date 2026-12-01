@@ -6,21 +6,14 @@ using UniEvent.Repositories.Interfaces;
 
 namespace UniEvent.Repositories;
 
-public class EventRepository : IEventRepository
+public class EventRepository : Repository<Event>, IEventRepository
 {
-    private readonly ApplicationDbContext _context;
-
     public EventRepository(ApplicationDbContext context)
+        : base(context)
     {
-        _context = context;
     }
 
-    public async Task<List<Event>> GetAllAsync()
-    {
-        return await _context.Events
-            .AsNoTracking()
-            .ToListAsync();
-    }
+    
 
     public async Task<List<Event>> GetUpcomingApprovedAsync(DateTime currentDate)
     {
@@ -41,11 +34,7 @@ public class EventRepository : IEventRepository
             .ToListAsync();
     }
 
-    public async Task<Event?> GetByIdAsync(int id)
-    {
-        return await _context.Events
-            .FirstOrDefaultAsync(e => e.Id == id);
-    }
+ 
 
     public async Task<Event?> GetByIdForOrganizerAsync(int id, string organizerId)
     {
@@ -74,21 +63,5 @@ public class EventRepository : IEventRepository
             .CountAsync(e => e.Status == status);
     }
 
-    public async Task AddAsync(Event eventItem)
-    {
-        await _context.Events.AddAsync(eventItem);
-        await _context.SaveChangesAsync();
-    }
-
-    public async Task UpdateAsync(Event eventItem)
-    {
-        _context.Events.Update(eventItem);
-        await _context.SaveChangesAsync();
-    }
-
-    public async Task DeleteAsync(Event eventItem)
-    {
-        _context.Events.Remove(eventItem);
-        await _context.SaveChangesAsync();
-    }
+    
 }

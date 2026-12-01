@@ -1,4 +1,6 @@
-
+using Microsoft.Extensions.Caching.Memory;
+using Microsoft.AspNetCore.SignalR;
+using UniEvent.Hubs;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -11,42 +13,35 @@ namespace UniEvent.Controllers;
 [Authorize(Roles = "Admin")]
 public class AdminController : Controller
 {
+    private readonly IMemoryCache _cache;
     private readonly IEventRepository _eventRepository;
     private readonly IUserRepository _userRepository;
     private readonly UserManager<ApplicationUser> _userManager;
-
+    private readonly IHubContext<NotificationHub> _notificationHub;
     public AdminController(
-        IEventRepository eventRepository,
-        IUserRepository userRepository,
-        UserManager<ApplicationUser> userManager)
+    IEventRepository eventRepository,
+    IUserRepository userRepository,
+    UserManager<ApplicationUser> userManager,
+    IHubContext<NotificationHub> notificationHub,
+    IMemoryCache cache)
     {
         _eventRepository = eventRepository;
         _userRepository = userRepository;
         _userManager = userManager;
+        _notificationHub = notificationHub;
+        _cache = cache;
     }
     public async Task<IActionResult> Index()
     {
         var model = new AdminDashboardViewModel
         {
-            TotalUsers = await _userRepository.GetTotalCountAsync(),
-
-            TotalEvents = await _eventRepository.GetTotalCountAsync(),
-
-            PendingEvents = await _eventRepository
-                .GetCountByStatusAsync(EventStatus.Pending),
-
-            ApprovedEvents = await _eventRepository
-                .GetCountByStatusAsync(EventStatus.Approved),
-
-            RejectedEvents = await _eventRepository
-                .GetCountByStatusAsync(EventStatus.Rejected),
-
             PendingEventList = await _eventRepository
                 .GetPendingWithOrganizerAsync()
         };
 
         return View(model);
     }
+
 [HttpPost]
 [ValidateAntiForgeryToken]
 public async Task<IActionResult> ApproveEvent(int id)
@@ -74,6 +69,13 @@ public async Task<IActionResult> ApproveEvent(int id)
     eventItem.Status = EventStatus.Approved;
 
     await _eventRepository.UpdateAsync(eventItem);
+    _cache.Remove("UpcomingApprovedEvents");
+    await _notificationHub.Clients
+    .User(eventItem.OrganizerId)
+    .SendAsync("ReceiveNotification", new
+    {
+        message = $"Your event '{eventItem.Title}' has been approved."
+    });
 
     return Json(new
     {
@@ -109,7 +111,13 @@ public async Task<IActionResult> RejectEvent(int id)
     eventItem.Status = EventStatus.Rejected;
 
     await _eventRepository.UpdateAsync(eventItem);
-
+    _cache.Remove("UpcomingApprovedEvents");
+    await _notificationHub.Clients
+    .User(eventItem.OrganizerId)
+    .SendAsync("ReceiveNotification", new
+    {
+        message = $"Your event '{eventItem.Title}' has been rejected."
+    });
     return Json(new
     {
         success = true,

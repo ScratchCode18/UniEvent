@@ -6,15 +6,13 @@ using UniEvent.Repositories.Interfaces;
 
 namespace UniEvent.Repositories;
 
-public class EventRegistrationRepository : IEventRegistrationRepository
+public class EventRegistrationRepository
+    : Repository<EventRegistration>, IEventRegistrationRepository
 {
-    private readonly ApplicationDbContext _context;
-
     public EventRegistrationRepository(ApplicationDbContext context)
+        : base(context)
     {
-        _context = context;
     }
-
     public async Task<List<EventRegistration>> GetByStudentAsync(string studentId)
     {
         return await _context.EventRegistrations
@@ -39,9 +37,5 @@ public class EventRegistrationRepository : IEventRegistrationRepository
             .AnyAsync(r => r.EventId == eventId);
     }
 
-    public async Task AddAsync(EventRegistration registration)
-    {
-        await _context.EventRegistrations.AddAsync(registration);
-        await _context.SaveChangesAsync();
-    }
+    
 }

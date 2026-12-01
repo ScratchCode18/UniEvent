@@ -1,0 +1,39 @@
+
+@model UniEvent.ViewModels.AdminDashboardViewModel
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm p-3">
+            <h6>Total Users</h6>
+            <h2>@Model.TotalUsers</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm p-3">
+            <h6>Total Events</h6>
+            <h2>@Model.TotalEvents</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm p-3">
+            <h6>Pending Events</h6>
+            <h2 class="text-warning">@Model.PendingEvents</h2>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm p-3">
+            <h6>Approved Events</h6>
+            <h2 class="text-success">@Model.ApprovedEvents</h2>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm p-3">
+            <h6>Rejected Events</h6>
+            <h2 class="text-danger">@Model.RejectedEvents</h2>
+        </div>
+    </div>
+</div>

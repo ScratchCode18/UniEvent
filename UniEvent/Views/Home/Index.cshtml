@@ -31,7 +31,14 @@
             </label>
 
             <select id="categoryFilter" class="form-select">
-                <option value="all">All Categories</option>
+                @if (Model.SelectedCategory == "all")
+                {
+                    <option value="all" selected>All Categories</option>
+                }
+                else
+                {
+                    <option value="all">All Categories</option>
+                }
 
                 @foreach (var category in Model.UpcomingEvents
                     .Where(e => !string.IsNullOrWhiteSpace(e.Category))
@@ -39,10 +46,22 @@
                     .Distinct()
                     .OrderBy(c => c))
                 {
-                    <option value="@category">@category</option>
+                    if (Model.SelectedCategory == category)
+                    {
+                        <option value="@category" selected>@category</option>
+                    }
+                    else
+                    {
+                        <option value="@category">@category</option>
+                    }
                 }
             </select>
         </div>
+    </div>
+
+    <!-- Anti-forgery token for Session update -->
+    <div class="d-none">
+        @Html.AntiForgeryToken()
     </div>
 
     <!-- AJAX Search Input -->
@@ -89,9 +108,28 @@
                 });
             }
 
-            // Dropdown Category Filter
+            // Apply saved category immediately when the page loads
+            applyCategoryFilter();
+
+            // Dropdown Category Filter + Session persistence
             $("#categoryFilter").on("change", function () {
+
+                const selectedCategory = $(this).val();
+
                 applyCategoryFilter();
+
+                $.ajax({
+                    url: '@Url.Action("SaveCategory", "Home")',
+                    type: 'POST',
+                    data: {
+                        category: selectedCategory,
+                        __RequestVerificationToken:
+                            $('input[name="__RequestVerificationToken"]').val()
+                    },
+                    error: function () {
+                        console.error("Could not save category in Session.");
+                    }
+                });
             });
 
             // AJAX GET - Live Event Search
@@ -110,7 +148,6 @@
                         applyCategoryFilter();
                     }
                 );
-
             });
 
         });
