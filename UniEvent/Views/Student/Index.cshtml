@@ -7,41 +7,42 @@
 <div class="container py-5">
     <div id="registrationMessage" class="mb-3" style="display: none;"></div>
     <div class="mb-4">
-        <h2 class="fw-bold">Student Dashboard</h2>
-        <p class="text-muted">Discover university events and manage your registrations.</p>
+        <span class="text-uppercase ue-mono small text-info d-block mb-1">Participant Portal</span>
+        <h2 class="fw-bold mb-1">Student Dashboard</h2>
+        <p class="text-muted mb-0">Discover university events and manage your registrations.</p>
     </div>
 
     <div class="row g-3 mb-5">
         <div class="col-md-4">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <h6 class="text-muted">Available Events</h6>
-                    <h2 class="fw-bold text-primary">@Model.AvailableEventsCount</h2>
+            <div class="card ue-stat-card ue-stat-cyan h-100">
+                <div class="card-body p-4">
+                    <h6 class="text-muted text-uppercase small mb-2">Available Events</h6>
+                    <h2 class="fw-bold text-info mb-0">@Model.AvailableEventsCount</h2>
                 </div>
             </div>
         </div>
 
         <div class="col-md-4">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <h6 class="text-muted">Registered Events</h6>
-                    <h2 class="fw-bold text-primary">@Model.RegisteredEventsCount</h2>
+            <div class="card ue-stat-card ue-stat-blue h-100">
+                <div class="card-body p-4">
+                    <h6 class="text-muted text-uppercase small mb-2">Registered Events</h6>
+                    <h2 class="fw-bold text-primary mb-0">@Model.RegisteredEventsCount</h2>
                 </div>
             </div>
         </div>
 
         <div class="col-md-4">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <h6 class="text-muted">Upcoming Registrations</h6>
-                    <h2 class="fw-bold text-primary">@Model.UpcomingRegistrationsCount</h2>
+            <div class="card ue-stat-card ue-stat-violet h-100">
+                <div class="card-body p-4">
+                    <h6 class="text-muted text-uppercase small mb-2">Upcoming Registrations</h6>
+                    <h2 class="fw-bold text-info mb-0">@Model.UpcomingRegistrationsCount</h2>
                 </div>
             </div>
         </div>
     </div>
 
     <section class="mb-5">
-        <h3 class="mb-4">Available Events</h3>
+        <h3 class="fw-bold mb-4">Available Events</h3>
 
         @if (Model.AvailableEvents.Any())
         {
@@ -49,31 +50,31 @@
                 @foreach (var eventItem in Model.AvailableEvents)
                 {
                     <div class="col-md-6 col-lg-4">
-                        <div class="card event-card shadow-sm h-100">
-                            <div class="card-body d-flex flex-column">
+                        <div class="card event-card h-100">
+                            <div class="card-body d-flex flex-column p-4">
                                 @if (!string.IsNullOrWhiteSpace(eventItem.Category))
                                 {
-                                    <span class="badge bg-primary align-self-start mb-2">
+                                    <span class="badge bg-primary align-self-start mb-3">
                                         @eventItem.Category
                                     </span>
                                 }
 
-                                <h5 class="card-title fw-bold">@eventItem.Title</h5>
-                                <p class="card-text">@eventItem.Description</p>
+                                <h5 class="card-title fw-bold mb-2">@eventItem.Title</h5>
+                                <p class="card-text text-muted small mb-4">@eventItem.Description</p>
 
                                 <div class="mt-auto">
-                                    <p class="mb-1">
-                                        <strong>Date:</strong>
-                                        @eventItem.Date.ToString("dd MMM yyyy")
-                                    </p>
-                                    <p class="mb-1">
-                                        <strong>Time:</strong>
-                                        @eventItem.Date.ToString("hh:mm tt")
-                                    </p>
-                                    <p class="mb-3">
-                                        <strong>Venue:</strong>
-                                        @eventItem.Venue
-                                    </p>
+                                    <div class="ue-meta-row">
+                                        <i class="bi bi-calendar3"></i>
+                                        <span>@eventItem.Date.ToString("dd MMM yyyy")</span>
+                                    </div>
+                                    <div class="ue-meta-row">
+                                        <i class="bi bi-clock"></i>
+                                        <span>@eventItem.Date.ToString("hh:mm tt")</span>
+                                    </div>
+                                    <div class="ue-meta-row mb-3">
+                                        <i class="bi bi-geo-alt"></i>
+                                        <span>@eventItem.Venue</span>
+                                    </div>
 
                                     @if (Model.RegisteredEventIds.Contains(eventItem.Id))
                                     {
@@ -101,18 +102,20 @@
         }
         else
         {
-            <p class="text-muted">There are no upcoming approved events available right now.</p>
+            <div class="ue-glass p-4 text-muted">
+                There are no upcoming approved events available right now.
+            </div>
         }
     </section>
 
     <section>
-        <h3 class="mb-4">My Events</h3>
+        <h3 class="fw-bold mb-4">My Events</h3>
 
         @if (Model.MyRegistrations.Any())
         {
             <div class="table-responsive">
-                <table class="table table-bordered table-hover bg-white">
-                    <thead class="table-primary">
+                <table class="table table-hover align-middle">
+                    <thead>
                         <tr>
                             <th>Event</th>
                             <th>Date</th>
@@ -125,7 +128,7 @@
                         @foreach (var registration in Model.MyRegistrations)
                         {
                             <tr>
-                                <td>@registration.Event?.Title</td>
+                                <td class="fw-semibold">@registration.Event?.Title</td>
                                 <td>@registration.Event?.Date.ToString("dd MMM yyyy")</td>
                                 <td>@registration.Event?.Venue</td>
                                 <td>@registration.RegistrationDate.ToLocalTime().ToString("dd MMM yyyy")</td>
@@ -148,7 +151,9 @@
         }
         else
         {
-            <p class="text-muted">You haven't registered for any events yet.</p>
+            <div class="ue-glass p-4 text-muted">
+                You haven't registered for any events yet.
+            </div>
         }
     </section>
 </div>

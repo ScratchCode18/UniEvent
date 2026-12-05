@@ -5,37 +5,40 @@
 }
 
 <div class="container py-5">
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
         <div>
-            <h2 class="fw-bold">Organizer Dashboard</h2>
-            <p class="text-muted">Manage your university events.</p>
+            <span class="text-uppercase ue-mono small text-info d-block mb-1">Organizer Studio</span>
+            <h2 class="fw-bold mb-1">Organizer Dashboard</h2>
+            <p class="text-muted mb-0">Manage your university events.</p>
         </div>
-        <a asp-action="Create" class="btn btn-primary">+ Create Event</a>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i> + Create Event
+        </a>
     </div>
 
     <div class="row g-3 mb-5">
         <div class="col-md-3">
-            <div class="card shadow-sm p-3">
-                <h6>Total Events</h6>
-                <h2>@Model.TotalEvents</h2>
+            <div class="card ue-stat-card ue-stat-cyan p-4">
+                <h6 class="text-muted text-uppercase small mb-2">Total Events</h6>
+                <h2 class="fw-bold mb-0">@Model.TotalEvents</h2>
             </div>
         </div>
         <div class="col-md-3">
-            <div class="card shadow-sm p-3">
-                <h6>Pending</h6>
-                <h2 class="text-warning">@Model.PendingEvents</h2>
+            <div class="card ue-stat-card ue-stat-amber p-4">
+                <h6 class="text-muted text-uppercase small mb-2">Pending</h6>
+                <h2 class="fw-bold text-warning mb-0">@Model.PendingEvents</h2>
             </div>
         </div>
         <div class="col-md-3">
-            <div class="card shadow-sm p-3">
-                <h6>Approved</h6>
-                <h2 class="text-success">@Model.ApprovedEvents</h2>
+            <div class="card ue-stat-card ue-stat-emerald p-4">
+                <h6 class="text-muted text-uppercase small mb-2">Approved</h6>
+                <h2 class="fw-bold text-success mb-0">@Model.ApprovedEvents</h2>
             </div>
         </div>
         <div class="col-md-3">
-            <div class="card shadow-sm p-3">
-                <h6>Rejected</h6>
-                <h2 class="text-danger">@Model.RejectedEvents</h2>
+            <div class="card ue-stat-card ue-stat-rose p-4">
+                <h6 class="text-muted text-uppercase small mb-2">Rejected</h6>
+                <h2 class="fw-bold text-danger mb-0">@Model.RejectedEvents</h2>
             </div>
         </div>
     </div>
@@ -45,14 +48,14 @@
     @if (!Model.MyEvents.Any())
     {
         <div class="alert alert-info">
-            You haven't created any events yet.
+            <i class="bi bi-info-circle me-2"></i>You haven't created any events yet.
         </div>
     }
     else
     {
         <div class="table-responsive">
-            <table class="table table-bordered table-hover bg-white align-middle">
-                <thead class="table-light">
+            <table class="table table-hover align-middle">
+                <thead>
                     <tr>
                         <th>Event</th>
                         <th>Date</th>
@@ -82,20 +85,22 @@
                                 }
                                 else
                                 {
-                                    <span class="badge bg-warning text-dark">Pending</span>
+                                    <span class="badge bg-warning">Pending</span>
                                 }
                             </td>
                             <td>
-                                <a asp-action="Edit" asp-route-id="@item.Id"
-                                   class="btn btn-sm btn-outline-primary">Edit</a>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <a asp-action="Edit" asp-route-id="@item.Id"
+                                       class="btn btn-sm btn-outline-primary">Edit</a>
 
-                                <form asp-action="Delete" asp-route-id="@item.Id"
-                                      method="post" class="d-inline"
-                                      onsubmit="return confirm('Delete this event?');">
-                                    <button type="submit" class="btn btn-sm btn-outline-danger">
-                                        Delete
-                                    </button>
-                                </form>
+                                    <form asp-action="Delete" asp-route-id="@item.Id"
+                                          method="post" class="d-inline"
+                                          onsubmit="return confirm('Delete this event?');">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                            Delete
+                                        </button>
+                                    </form>
+                                </div>
                             </td>
                         </tr>
                     }

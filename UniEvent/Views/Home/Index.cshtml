@@ -1,79 +1,91 @@
-﻿
-@model UniEvent.ViewModels.HomeViewModel
+﻿@model UniEvent.ViewModels.HomeViewModel
 
 @{
     ViewData["Title"] = "Home";
 }
 
 <section class="hero text-center">
-    <div class="container">
-        <h1 class="display-4 fw-bold">Welcome to UniEvent</h1>
+    <div class="container position-relative">
+        <div class="ue-hero-badge">
+            <span class="ue-pulse-dot"></span>
+            <span>Live Campus Event Network</span>
+        </div>
 
-        <p class="lead mt-3">
-            Discover, organize, and participate in
-            exciting university events.
+        <h1 class="display-4 fw-bold ue-gradient-text mb-3">
+            Welcome to UniEvent
+        </h1>
+
+        <p class="lead text-muted mx-auto mb-4" style="max-width: 640px;">
+            Discover, organize, and participate in exciting university events with real-time updates and seamless registration.
         </p>
 
-        <a href="#events" class="btn btn-light btn-lg mt-3">
-            Explore Events
-        </a>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="#events" class="btn ue-btn-glow btn-lg px-4">
+                <i class="bi bi-compass me-2"></i>Explore Events
+            </a>
+        </div>
     </div>
 </section>
 
 <section id="events" class="container py-5">
 
-    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
-        <h2 class="mb-0">Upcoming Events</h2>
+    <div class="ue-glass p-4 mb-4">
+        <div class="row g-3 align-items-end">
+            <div class="col-lg-5">
+                <span class="text-uppercase ue-mono small text-info d-block mb-1">
+                    Event Feed
+                </span>
+                <h2 class="mb-0 fw-bold">Upcoming Events</h2>
+            </div>
 
-        <div>
-            <label for="categoryFilter" class="form-label mb-1">
-                Filter by Category
-            </label>
+            <div class="col-md-6 col-lg-4">
+                <label for="eventSearch" class="form-label mb-1">
+                    <i class="bi bi-search me-1 text-info"></i> Search Events
+                </label>
+                <input type="text"
+                       id="eventSearch"
+                       class="form-control"
+                       placeholder="Search by event name, category or description..." />
+            </div>
 
-            <select id="categoryFilter" class="form-select">
-                @if (Model.SelectedCategory == "all")
-                {
-                    <option value="all" selected>All Categories</option>
-                }
-                else
-                {
-                    <option value="all">All Categories</option>
-                }
+            <div class="col-md-6 col-lg-3">
+                <label for="categoryFilter" class="form-label mb-1">
+                    <i class="bi bi-funnel me-1 text-info"></i> Filter by Category
+                </label>
 
-                @foreach (var category in Model.UpcomingEvents
-                    .Where(e => !string.IsNullOrWhiteSpace(e.Category))
-                    .Select(e => e.Category!)
-                    .Distinct()
-                    .OrderBy(c => c))
-                {
-                    if (Model.SelectedCategory == category)
+                <select id="categoryFilter" class="form-select">
+                    @if (Model.SelectedCategory == "all")
                     {
-                        <option value="@category" selected>@category</option>
+                        <option value="all" selected>All Categories</option>
                     }
                     else
                     {
-                        <option value="@category">@category</option>
+                        <option value="all">All Categories</option>
                     }
-                }
-            </select>
+
+                    @foreach (var category in Model.UpcomingEvents
+                        .Where(e => !string.IsNullOrWhiteSpace(e.Category))
+                        .Select(e => e.Category!)
+                        .Distinct()
+                        .OrderBy(c => c))
+                    {
+                        if (Model.SelectedCategory == category)
+                        {
+                            <option value="@category" selected>@category</option>
+                        }
+                        else
+                        {
+                            <option value="@category">@category</option>
+                        }
+                    }
+                </select>
+            </div>
         </div>
     </div>
 
     <!-- Anti-forgery token for Session update -->
     <div class="d-none">
         @Html.AntiForgeryToken()
-    </div>
-
-    <!-- AJAX Search Input -->
-    <div class="mb-4">
-        <label for="eventSearch" class="form-label">
-            Search Events
-        </label>
-
-        <input type="text"
-               id="eventSearch"
-               class="form-control"
-               placeholder="Search by event name, category or description..." />
     </div>
 
     <!-- AJAX Results Container -->

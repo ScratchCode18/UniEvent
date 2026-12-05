@@ -7,28 +7,29 @@
 <div class="container py-5">
     <div class="row justify-content-center">
         <div class="col-lg-8">
-            <div class="card shadow-sm border-0">
-                <div class="card-body p-4">
+            <div class="card ue-glass">
+                <div class="card-body p-4 p-md-5">
+                    <span class="text-uppercase ue-mono small text-info d-block mb-1">New Submission</span>
                     <h2 class="fw-bold mb-2">Create New Event</h2>
-                    <p class="text-muted">
+                    <p class="text-muted mb-4">
                         Submit your event for administrator approval.
                     </p>
 
                     <form asp-action="Create" method="post">
                         <div asp-validation-summary="ModelOnly"
-                             class="text-danger mb-3"></div>
+                             class="text-danger small mb-3"></div>
 
                         <div class="mb-3">
                             <label asp-for="Title" class="form-label">Event Title</label>
                             <input asp-for="Title" class="form-control" />
-                            <span asp-validation-for="Title" class="text-danger"></span>
+                            <span asp-validation-for="Title" class="text-danger small"></span>
                         </div>
 
                         <div class="mb-3">
                             <label asp-for="Description" class="form-label"></label>
                             <textarea asp-for="Description" class="form-control"
                                       rows="4"></textarea>
-                            <span asp-validation-for="Description" class="text-danger"></span>
+                            <span asp-validation-for="Description" class="text-danger small"></span>
                         </div>
 
                         <div class="mb-3">
@@ -36,24 +37,26 @@
                             <input asp-for="Date" type="datetime-local"
                                    asp-format="{0:yyyy-MM-ddTHH:mm}"
                                    class="form-control" />
-                            <span asp-validation-for="Date" class="text-danger"></span>
+                            <span asp-validation-for="Date" class="text-danger small"></span>
                         </div>
 
                         <div class="mb-3">
                             <label asp-for="Venue" class="form-label"></label>
                             <input asp-for="Venue" class="form-control" />
-                            <span asp-validation-for="Venue" class="text-danger"></span>
+                            <span asp-validation-for="Venue" class="text-danger small"></span>
                         </div>
 
                         <div class="mb-4">
                             <label asp-for="Category" class="form-label"></label>
                             <input asp-for="Category" class="form-control"
                                    placeholder="e.g. Technology, Sports, Career" />
-                            <span asp-validation-for="Category" class="text-danger"></span>
+                            <span asp-validation-for="Category" class="text-danger small"></span>
                         </div>
 
-                        <button type="submit" class="btn btn-primary">Submit Event</button>
-                        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary px-4">Submit Event</button>
+                            <a asp-action="Index" class="btn btn-outline-secondary px-4">Cancel</a>
+                        </div>
                     </form>
                 </div>
             </div>
