@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark ue-navbar sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-light ue-navbar sticky-top">
         <div class="container">
             <a class="navbar-brand ue-brand" asp-controller="Home" asp-action="Index">
                 <span class="ue-brand-mark">
@@ -69,7 +69,7 @@
                     @if (User.Identity?.IsAuthenticated == true)
                     {
                         <span class="ue-user-pill ms-lg-2 my-2 my-lg-0">
-                            <i class="bi bi-person-circle text-info"></i>
+                            <i class="bi bi-person-circle text-primary"></i>
                             <span>Hello, @User.Identity.Name</span>
                         </span>
 
