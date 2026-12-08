@@ -113,6 +113,20 @@
                     success: function (response) {
 
                         if (response.success) {
+                            const pendingEl = $("#statPendingEvents");
+                            if (pendingEl.length) {
+                                const currentPending = parseInt(pendingEl.text(), 10) || 0;
+                                pendingEl.text(Math.max(0, currentPending - 1));
+                            }
+
+                            const targetEl = actionUrl.includes("Approve")
+                                ? $("#statApprovedEvents")
+                                : $("#statRejectedEvents");
+                            if (targetEl.length) {
+                                const currentTarget = parseInt(targetEl.text(), 10) || 0;
+                                targetEl.text(currentTarget + 1);
+                            }
+
                             row.fadeOut(300, function () {
                                 $(this).remove();
 

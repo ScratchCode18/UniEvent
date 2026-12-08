@@ -27,7 +27,7 @@
                 <h6 class="text-muted text-uppercase small mb-0">Pending Events</h6>
                 <i class="bi bi-hourglass-split text-warning fs-5"></i>
             </div>
-            <h2 class="fw-bold text-warning mb-0">@Model.PendingEvents</h2>
+            <h2 id="statPendingEvents" class="fw-bold text-warning mb-0">@Model.PendingEvents</h2>
         </div>
     </div>
 
@@ -37,7 +37,7 @@
                 <h6 class="text-muted text-uppercase small mb-0">Approved Events</h6>
                 <i class="bi bi-check2-circle text-success fs-5"></i>
             </div>
-            <h2 class="fw-bold text-success mb-0">@Model.ApprovedEvents</h2>
+            <h2 id="statApprovedEvents" class="fw-bold text-success mb-0">@Model.ApprovedEvents</h2>
         </div>
     </div>
 
@@ -47,7 +47,7 @@
                 <h6 class="text-muted text-uppercase small mb-0">Rejected Events</h6>
                 <i class="bi bi-x-circle text-danger fs-5"></i>
             </div>
-            <h2 class="fw-bold text-danger mb-0">@Model.RejectedEvents</h2>
+            <h2 id="statRejectedEvents" class="fw-bold text-danger mb-0">@Model.RejectedEvents</h2>
         </div>
     </div>
 </div>
