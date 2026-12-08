@@ -36,16 +36,27 @@
                             <span>@eventItem.Date.ToString("hh:mm tt")</span>
                         </div>
 
-                        <div class="ue-meta-row mb-3">
+                        <div class="ue-meta-row @(User.IsInRole("Admin") || User.IsInRole("Organizer") ? "mb-0" : "mb-3")">
                             <i class="bi bi-geo-alt"></i>
                             <span>@eventItem.Venue</span>
                         </div>
 
-                        <a asp-controller="Account"
-                           asp-action="Login"
-                           class="btn btn-primary w-100">
-                            <i class="bi bi-box-arrow-in-right me-1"></i> Login to Register
-                        </a>
+                        @if (User.IsInRole("Student"))
+                        {
+                            <a asp-controller="Student"
+                               asp-action="Index"
+                               class="btn btn-primary w-100">
+                                <i class="bi bi-grid me-1"></i> Go to My Dashboard
+                            </a>
+                        }
+                        else if (!(User.IsInRole("Admin") || User.IsInRole("Organizer")))
+                        {
+                            <a asp-controller="Account"
+                               asp-action="Login"
+                               class="btn btn-primary w-100">
+                                <i class="bi bi-box-arrow-in-right me-1"></i> Login to Register
+                            </a>
+                        }
                     </div>
 
                 </div>
