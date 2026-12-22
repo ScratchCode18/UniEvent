@@ -9,7 +9,7 @@ using UniEvent.ViewModels;
 
 namespace UniEvent.Controllers;
 
-[Authorize(Roles = "Student")]
+[Authorize(Policy = "StudentPortalPolicy")]
 public class StudentController : Controller
 {
     private readonly IEventRepository _eventRepository;

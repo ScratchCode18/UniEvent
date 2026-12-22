@@ -10,7 +10,7 @@ using UniEvent.ViewModels;
 
 namespace UniEvent.Controllers;
 
-[Authorize(Roles = "Admin")]
+[Authorize(Policy = "AdminPortalPolicy")]
 public class AdminController : Controller
 {
     private readonly IMemoryCache _cache;
@@ -44,6 +44,7 @@ public class AdminController : Controller
 
 [HttpPost]
 [ValidateAntiForgeryToken]
+[Authorize(Policy = "EventModerationPolicy")]
 public async Task<IActionResult> ApproveEvent(int id)
 {
     var eventItem = await _eventRepository.GetByIdAsync(id);
@@ -86,6 +87,7 @@ public async Task<IActionResult> ApproveEvent(int id)
 
 [HttpPost]
 [ValidateAntiForgeryToken]
+[Authorize(Policy = "EventModerationPolicy")]
 public async Task<IActionResult> RejectEvent(int id)
 {
     var eventItem = await _eventRepository.GetByIdAsync(id);

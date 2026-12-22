@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - deliverable-4
+      - deliverable-5
   workflow_dispatch:
 
 env:
@@ -23,6 +24,9 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Run unit tests
+        run: dotnet test ./UniEvent.Tests/UniEvent.Tests.csproj --configuration Release
 
       - name: Publish application
         run: dotnet publish ./UniEvent/UniEvent.csproj --configuration Release --output ./publish

@@ -8,7 +8,7 @@ using UniEvent.ViewModels;
 
 namespace UniEvent.Controllers;
 
-[Authorize(Roles = "Organizer")]
+[Authorize(Policy = "OrganizerPortalPolicy")]
 public class OrganizerController : Controller
 {
     private readonly IEventRepository _eventRepository;

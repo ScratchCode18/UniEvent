@@ -1,10 +1,12 @@
 ﻿using UniEvent.Hubs;
+using UniEvent.Middleware;
 using UniEvent.Repositories;
 using UniEvent.Repositories.Interfaces;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using UniEvent.Data;
 using UniEvent.Models;
+using UniEvent.Services;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -32,6 +34,30 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
 })
 .AddEntityFrameworkStores<ApplicationDbContext>()
 .AddDefaultTokenProviders();
+
+builder.Services.AddScoped<IUserClaimsPrincipalFactory<ApplicationUser>, ApplicationUserClaimsPrincipalFactory>();
+
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("AdminPortalPolicy", policy =>
+        policy.RequireRole("Admin")
+              .RequireClaim("AccountStatus", "Active")
+              .RequireClaim("Permission", "CanManageUsers"));
+
+    options.AddPolicy("EventModerationPolicy", policy =>
+        policy.RequireRole("Admin")
+              .RequireClaim("Permission", "CanApproveEvents"));
+
+    options.AddPolicy("OrganizerPortalPolicy", policy =>
+        policy.RequireRole("Organizer")
+              .RequireClaim("AccountStatus", "Active")
+              .RequireClaim("Permission", "CanManageEvents"));
+
+    options.AddPolicy("StudentPortalPolicy", policy =>
+        policy.RequireRole("Student")
+              .RequireClaim("AccountStatus", "Active")
+              .RequireClaim("Permission", "CanRegisterForEvents"));
+});
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
@@ -77,6 +103,7 @@ app.UseRouting();
 app.UseSession();
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseMiddleware<RequestActivityMiddleware>();
 app.MapHub<NotificationHub>("/notificationHub");
 
 app.MapStaticAssets();
